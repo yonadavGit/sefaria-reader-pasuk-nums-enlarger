@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Sefaria Verse Number Enlarger",
+  "version": "1.0",
+  "description": "Makes the verse/segment numbers in Sefaria's text reader bigger and darker.",
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.sefaria.org/*",
+    "https://www.sefaria.org.il/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.sefaria.org/*",
+        "https://www.sefaria.org.il/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
